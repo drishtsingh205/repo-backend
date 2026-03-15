@@ -23,7 +23,9 @@ const app = express();
 // 1. CORS — MUST be before any route definitions.
 //    Our React frontend runs on localhost:5173 (Vite default),
 //    our backend on localhost:3001. Without this, browsers block the requests.
-app.use(cors());
+app.use(cors({
+  origin: 'https://repo-map-frontend-final.vercel.app'
+}));
 
 // 2. Parse incoming JSON request bodies (needed for POST /api/analyze)
 app.use(express.json());
